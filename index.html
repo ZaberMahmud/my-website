@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrePre Registration</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1><i class="fas fa-user-graduate"></i> PrePre Registration</h1>
+            <p class="subtitle">To get detailed information visit: <a href="#" class="highlight">USIS Unlocked</a></p>
+            <div class="domain-info">
+                <p><i class="fas fa-globe"></i> Domain : <span class="domain">preprepreg.vercel.app</span> || Domain : <span class="domain">preprepreg.enlazma.com</span></p>
+            </div>
+            <div class="note">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>Note:</strong> We are now using Connect SLMS. This is an Alpha Version, Please report any issues</p>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Search Section -->
+                <section class="search-section card">
+                    <h2><i class="fas fa-search"></i> Search Course Code, eg - CSE110</h2>
+                    <div class="search-box">
+                        <input type="text" id="courseSearch" placeholder="Enter course code (e.g., CSE110, ACT201)">
+                        <button id="searchBtn"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </section>
+
+                <!-- Info for Available Course -->
+                <section class="info-section card">
+                    <h2><i class="fas fa-info-circle"></i> Info for Available</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Course Name :</label>
+                            <span id="availableCourseName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Faculty :</label>
+                            <span id="availableFaculty">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Section :</label>
+                            <span id="availableSection">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Time :</label>
+                            <span id="availableTime">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Exam Day :</label>
+                            <span id="availableExamDay">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Total Seat :</label>
+                            <span id="availableTotalSeat">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Seat Booked :</label>
+                            <span id="availableSeatBooked">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Remaining :</label>
+                            <span id="availableRemaining">-</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Selected Courses -->
+                <section class="selected-section card">
+                    <h2><i class="fas fa-list-check"></i> Selected Courses</h2>
+                    <div class="selected-list" id="selectedCoursesList">
+                        <p class="empty-message">No courses selected yet</p>
+                    </div>
+                </section>
+
+                <!-- Info for Selected Course -->
+                <section class="info-section card">
+                    <h2><i class="fas fa-info-circle"></i> Info for Selected</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Course Name :</label>
+                            <span id="selectedCourseName">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Faculty :</label>
+                            <span id="selectedFaculty">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Section :</label>
+                            <span id="selectedSection">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Time :</label>
+                            <span id="selectedTime">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Exam Day :</label>
+                            <span id="selectedExamDay">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Total Seat :</label>
+                            <span id="selectedTotalSeat">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Seat Booked :</label>
+                            <span id="selectedSeatBooked">-</span>
+                        </div>
+                        <div class="info-item">
+                            <label>Remaining :</label>
+                            <span id="selectedRemaining">-</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Available Courses Table -->
+        <section class="courses-section card">
+            <h2><i class="fas fa-book-open"></i> Available Courses</h2>
+            <div class="table-container">
+                <table class="courses-table">
+                    <thead>
+                        <tr>
+                            <th>Course Code</th>
+                            <th>Section</th>
+                            <th>Time</th>
+                            <th>Exam Day</th>
+                            <th>Total Seat</th>
+                            <th>Seat Booked</th>
+                            <th>Remaining</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="coursesTable">
+                        <!-- Courses will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 PrePre Registration System | Connect SLMS Alpha Version</p>
+            <p class="footer-links">
+                <a href="#"><i class="fas fa-question-circle"></i> Help</a> | 
+                <a href="#"><i class="fas fa-flag"></i> Report Issue</a> | 
+                <a href="#"><i class="fas fa-envelope"></i> Contact</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
